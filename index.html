@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С Днём Рождения, Серёга!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Фон-блобы -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="grain"></div>
+
+    <!-- Конфетти -->
+    <canvas id="confetti"></canvas>
+
+    <!-- ЭКРАН 1: Приветствие -->
+    <section class="screen active" id="screen-start">
+        <h1 class="title">🎂 С Днём Рождения, Серёга! 🎂</h1>
+        <p class="subtitle">Квест курсанта Кильметова поехали.</p>
+        <button class="btn" onclick="nextScreen('screen-q1')">Начать квест 🚀</button>
+    </section>
+
+    <!-- ЭКРАН 2: Вопрос 1 -->
+    <section class="screen" id="screen-q1">
+        <p class="question-num">Вопрос 1 из 3</p>
+        <h2 class="question">Где мы с тобой познакомились?</h2>
+        <div class="answers">
+            <button class="answer-btn" onclick="checkAnswer(this, true)">Можайка</button>
+            <button class="answer-btn" onclick="checkAnswer(this, true)">Академия</button>
+            <button class="answer-btn" onclick="checkAnswer(this, true)">ВКА</button>
+            <button class="answer-btn" onclick="checkAnswer(this, false)">Макдональдс</button>
+        </div>
+        <p class="hint">Подсказка: Ну задача не из лёгких да С.Ю.</p>
+        <div class="nav-buttons">
+            <button class="btn-small" onclick="nextScreen('screen-q2')" id="next1" style="display:none">Дальше →</button>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 3: Вопрос 2 -->
+    <section class="screen" id="screen-q2">
+        <p class="question-num">Вопрос 2 из 3</p>
+        <h2 class="question">Каким ОДНИМ словом опишешь моего начальника?</h2>
+        <div class="answers">
+            <button class="answer-btn" onclick="checkAnswer(this, true)">Жирный</button>
+            <button class="answer-btn" onclick="checkAnswer(this, true)">Даун</button>
+            <button class="answer-btn" onclick="checkBossAnswer(this)">Мой любимый начальник</button>
+        </div>
+        <p class="hint">давай негодяй Лукин. Я сразу доложу.</p>
+        <div class="nav-buttons">
+            <button class="btn-small" onclick="nextScreen('screen-q3')" id="next2" style="display:none">Дальше →</button>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 4: Вопрос 3 -->
+    <section class="screen" id="screen-q3">
+        <p class="question-num">Вопрос 3 из 3</p>
+        <h2 class="question">Насколько нам весело вместе?</h2>
+        <div class="slider-wrap">
+            <input type="range" min="0" max="100" value="50" id="funSlider" oninput="updateFun()">
+            <p class="slider-value" id="funValue">50%</p>
+        </div>
+        <p class="hint">правильный ответ 100% если что</p>
+        <div class="nav-buttons">
+            <button class="btn-small" onclick="nextScreen('screen-photos')">Дальше →</button>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 5: Фото -->
+    <section class="screen" id="screen-photos">
+        <h2 class="question">Наши общие моменты. Это было круто брат</h2>
+        <div class="gallery">
+            <img src="photos/photo1.jpg" alt="Фото 1" onerror="this.src='https://via.placeholder.com/400x400/7c3aed/ffffff?text=Фото+1'">
+            <img src="photos/photo2.jpg" alt="Фото 2" onerror="this.src='https://via.placeholder.com/400x400/ec4899/ffffff?text=Фото+2'">
+            <img src="photos/photo3.jpg" alt="Фото 3" onerror="this.src='https://via.placeholder.com/400x400/06b6d4/ffffff?text=Фото+3'">
+        </div>
+        <button class="btn" onclick="nextScreen('screen-final')">Финальный шаг 🎁</button>
+    </section>
+
+    <!-- ЭКРАН 6: Финал с таймером -->
+    <section class="screen" id="screen-final">
+        <h1 class="final-text">А теперь выйди на улицу — я осуществлю твою мечту! 🚗💨</h1>
+        <p class="subtitle">Осталось ждать:</p>
+        <div class="timer" id="timer">00:00</div>
+        <p class="hint">Серёга, не подведи. Выходи 😉</p>
+    </section>
+
+    <!-- Кастомный курсор -->
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
